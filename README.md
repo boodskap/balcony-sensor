@@ -135,7 +135,7 @@ First load the firmware and try everything on the table.
 Do all the soldering before the battery comes near. A hot iron or a slipped wire can set a LiPo cell on fire.
 
 4. Solder a 4-pin header to D0, D6, D7 and GND with short wires. Finish the wiring of both boards, and strap them to the tray.
-5. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell. Then check + and − with a meter, against the diagram.
+5. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell.
 6. Tape the battery to the case base with the heat switch touching it, unplugged. Screw the tray over them with the three M2.5 × **14 mm** screws. The 10 mm ones hardly reach the base.
 7. Stick the LoRa antenna flat inside the hood's long wall. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
 
@@ -154,7 +154,7 @@ Do all the soldering before the battery comes near. A hot iron or a slipped wire
 10. Put a ring of silicone around the arm's middle hole. Screw the case base on from below with four M2.5 × 10 mm screws.
 11. Put a ring of silicone around the hole on top of the cap. Push the four wires up through the arm and the base, one after the other, and plug them onto the header. Check each one against the table.
 12. Hold cap, three rings and bottom together, and push the M3 × 50 mm screws up through all of them into the nuts. Tighten them gently, crosswise. You should feel the nuts' plastic ring grip. Do not use thread glue, which can crack ASA.
-13. Plug in the battery and close the hood with four M2.5 × 10 mm screws, each with a dab of silicone.
+13. **Check the battery's + and − with a meter before you plug it in, even if the plug fits.** These plugs are sold with either wire order, and the wrong one can destroy the board and overheat the cell. The cell's + must meet the wire that goes to BAT+. Then plug it in and close the hood with four M2.5 × 10 mm screws, each with a dab of silicone.
 14. Pull firmly on the case and on the shield. Nothing may move.
 
 **The safety cord**
