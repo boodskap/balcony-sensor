@@ -64,7 +64,7 @@ The electronics cost about **₹2,370**, plus about ₹850 for printing and asse
 | Stainless screws: M3 × 50 mm pan head with locking (nyloc) nuts (4), M2.5 × 14 mm pan head (3), M2.5 × 10 mm pan head (8), M2.5 × 12 mm countersunk with nuts (4) | | 150 |
 | For a rail or post: M4 × 70 mm stainless pan head bolts with locking nuts (4) and 9 mm washers (8), and **soft foam rubber** (EPDM or neoprene), 3 mm thick, two strips of 60 × 20 mm | | 90 |
 | Safety cord: 2 m of 2 mm braided polyester for outdoor use | | 40 |
-| Four push-on jumper wires (female, 2.54 mm) and a 4-pin header, neutral-cure silicone, clear varnish, foam tape, thin cable ties, heat-shrink | | 200 |
+| Four push-on jumper wires (female, 2.54 mm) and a 4-pin header, neutral-cure silicone, clear varnish, foam tape and a soft foam pad, thin cable ties, heat-shrink | | 200 |
 
 Boards with an SHT30, SHT35, SHT40, SHT41 or SHT45 work too, and the program finds out by itself which one it has. The board needs its own pull-up resistors on SDA and SCL, which boards of this kind normally have. It has to be at most 13 mm wide, or make `holder_w` in [`shield_cap.part.txt`](hardware/source/shield_cap.part.txt) wider. A DHT11, DHT22 or AHT20 does not work with this program.
 
@@ -162,7 +162,7 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 4. **Cut all pins under the board to 2 mm or less.** Stick insulating (Kapton) tape over the steel heads of the three tray screws. By our drawing only about 0.3 mm lies between two of them and the pins, and a touch could short the battery's supply.
 5. With no battery and no USB, check with a meter that these are not joined: BAT+ and GND, 3V3 and GND, 5V and GND.
 6. Give it power from USB only, and load the program.
-7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct, with its open corner at the tray's wire opening. Hold it with the tray's cable ties: one goes through the notch beside the battery socket, the other over the radio boards.
+7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct, with its open corner at the tray's wire opening. Then stick a pad of **soft foam**, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, between its two rows of pins and clear of the sunshade's nuts under the roof. By our drawing the gap to the hood's roof is 3.9 mm, so the closed hood presses the pad lightly and keeps the board down. If yours differs, take a pad 1 to 1.5 mm thicker than the gap. The hood must close without force. Do not use the tray's cable ties for the board: their slots cannot hold it. The notch in the board's edge is not needed.
 8. For the sensor's cable use four wires with XH contacts already crimped on. Push them up through the cap, the arm and the base **one by one, and click them into the plug's housing only then**, because the housing does not fit through the hole. Compare each with the table above.
 9. All soldering is finished before the battery goes into the case. Check the battery's + and − with a meter, take the USB cable out, and plug it in.
 
@@ -198,7 +198,7 @@ These steps are for hand wiring. With the [circuit board](#circuit-board), build
 
 Do all the soldering before the battery comes near. A hot iron or a slipped wire can set a LiPo cell on fire.
 
-4. Solder the battery lead to the BAT pads. Then [cut pin D0](#cut-pin-d0-before-you-join-the-boards), and solder a 4-pin header to D0, D6, D7 and GND with short wires. Join the radio board, **do the meter check of D0**, finish the wiring and strap both boards to the tray.
+4. Solder the battery lead to the BAT pads. Then [cut pin D0](#cut-pin-d0-before-you-join-the-boards), and solder a 4-pin header to D0, D6, D7 and GND with short wires. Join the radio board, **do the meter check of D0**, finish the wiring and strap both boards to the tray with a cable tie through the two slots beside them. Do not use the other two slots, because a tie there would press on the battery.
 5. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell.
 6. Tape the battery to the case base with the heat switch touching it, unplugged. Screw the tray over them with the three M2.5 × **14 mm** screws. The 10 mm ones hardly reach the base.
 7. Stick the LoRa antenna flat inside the hood's long wall. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.

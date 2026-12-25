@@ -1,6 +1,6 @@
 """Balcony sensor board for the shared solar case. x and y are the case's own (middle of the base = 0, 0)."""
 from boardkit import Board, run
-# Leaves the tray's wire opening (x -25.5 to -18.5) free. The notch lets one of the tray's cable ties come up through the board
+# Leaves the tray's wire opening (x -25.5 to -18.5) free. The notch at the left edge has no job any more: foam tape below and a foam pad under the roof hold the board
 b = Board("balcony_sensor", "Balcony sensor",
           outline=[(9.2, -20), (34, -20, 4.5), (34, 20, 4.5), (-17.9, 20), (-17.9, 10.2), (-11.2, 10.2, 0.8), (-11.2, 8.0, 0.8), (-17.9, 8.0), (-17.9, -4), (9.2, -4, 0)],
           notes=["Pins as in balcony_sensor.ino: D0 powers the sensor board (HIGH = on), D6 SCL, D7 SDA.",
