@@ -14,7 +14,7 @@ A small solar sensor that you can print and build yourself. It tells you the tem
 - **Runs on sunlight.** A small panel on top charges a 500 mAh battery inside.
 - **Goes on a wall, a rail or a post.** One bracket takes wall screws, or a clamp for a rail or a thin upright post. One safety cord runs through every outer part.
 - **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
-- **Easy to build.** One sensor board with four wires, and no part that needs supports to print.
+- **Easy to build.** One sensor board with four wires, and no part that needs supports to print. You can wire it by hand or use our [circuit board](#circuit-board).
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -88,7 +88,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `spacer_print_4` | 4 | solid | |
 | `wire_sleeve` | 1 | solid | |
 
-**Printed one before?** Do not use a `rail_clamp` that is 14 mm thick, or a bracket whose wall plate is 10 mm thick. Our first version had them, and by calculation they are too weak for years in the heat. The present ones are 16 mm and 18 mm thick.
+**Printed one before?** Do not use a `rail_clamp` that is 14 mm thick, or a bracket whose wall plate is 10 mm thick. Our first version had them, and by calculation they are too weak for years in the heat. The present ones are 16 mm and 18 mm thick. An earlier `hood` is fine with hand wiring, but 3 mm too low for the circuit board.
 
 Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. **Print the shield and the case in white.** A dark shield spoils the reading, and a dark case heats the battery.
 
@@ -123,6 +123,51 @@ The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small but
 2. Solder the wire to D0 on the XIAO itself.
 3. Join the two boards. With no battery, no USB and no sensor board connected, measure between D0 and 3V3. **The meter must not show about 10 kΩ.** If it does, the pin still touches.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified. D0 is not joined to the LoRa board here, so **with this board you do not cut the D0 pin**.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files**, all in [`hardware/pcb`](hardware/pcb):
+
+| File | For |
+|---|---|
+| [`balcony_sensor.kicad_pro`](hardware/pcb/balcony_sensor.kicad_pro) and the files beside it | Changing it in KiCad 9 |
+| [`balcony_sensor_gerbers.zip`](hardware/pcb/fabrication/balcony_sensor_gerbers.zip) | The board maker: 2 layers, 1.6 mm thick, lead-free finish |
+| [Parts list](hardware/pcb/fabrication/balcony_sensor_parts_list.csv) and [placement](hardware/pcb/fabrication/balcony_sensor_placement.csv) | Assembly. The shop's part numbers are left empty: whoever orders fills them in, and checks each part's direction in the maker's preview |
+| [Schematic](hardware/pcb/fabrication/balcony_sensor_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/balcony_sensor_assembly_drawing.pdf) | Reviewing and building |
+
+**Changes from the hand wiring:** a transistor (Q1) is meant to keep a battery with swapped wires away from the XIAO, two capacitors steady the radio's supply, and the zener and the Schottky diode are flat types with the same job. The board and its plugs are not in the cost above.
+
+**The plugs**
+
+| Mark | Plug | Goes to |
+|---|---|---|
+| BATTERY | JST PH, 2 pins, 2.0 mm | The LiPo cell. Nothing else has this plug |
+| SOLAR | JST XH, 2 pins, 2.5 mm | The solar panel |
+| HEAT SW | JST XH, 3 pins, the outer two used | The heat switch, either way round |
+| SENSOR | JST XH, 4 pins | The sensor board: V+ to VIN, CL to SCL, DA to SDA, G to GND |
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it. Then solder the four sockets. The small parts sit under the radio boards, so they come first.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else. Solder the 14 pins and then the two wires.
+3. Solder two pin rows with 7 pins each for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut all pins under the board to 2 mm or less.** Stick insulating (Kapton) tape over the steel heads of the three tray screws. By our drawing only about 0.3 mm lies between two of them and the pins, and a touch could short the battery's supply.
+5. With no battery and no USB, check with a meter that these are not joined: BAT+ and GND, 3V3 and GND, 5V and GND.
+6. Give it power from USB only, and load the program.
+7. Lay the board on the tray on 2.5 mm thick foam tape that does not conduct, with its open corner at the tray's wire opening. Hold it with the tray's cable ties: one goes through the notch beside the battery socket, the other over the radio boards.
+8. For the sensor's cable use four wires with XH contacts already crimped on. Push them up through the cap, the arm and the base **one by one, and click them into the plug's housing only then**, because the housing does not fit through the hole. Compare each with the table above.
+9. All soldering is finished before the battery goes into the case. Check the battery's + and − with a meter, take the USB cable out, and plug it in.
+
+**Not confirmed:** the height of the LoRa board's sockets (we assumed 8.5 mm) and the thickness of both radio boards (1.2 mm). Measure your kit before you order boards.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -138,6 +183,8 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 A green light on the XIAO blinks once when it starts. Five red blinks mean that the radio was not found.
 
 ## Assembly
+
+These steps are for hand wiring. With the [circuit board](#circuit-board), build that first: it takes the place of step 4 and of the push-on wires in steps 1 and 11.
 
 [Cut pin D0](#cut-pin-d0-before-you-join-the-boards) before you join the two boards. Then load the firmware and try everything on the table before you put it in the case.
 
@@ -271,6 +318,7 @@ In the program, [`sht_sensor.h`](firmware/balcony_sensor/sht_sensor.h) reads the
   | Load | Part | Estimate |
   |---|---|---|
   | Someone leaning with 6 kg, and the side wind of a 180 km/h storm | Bracket, on four screws | 4.1 |
+  | A pull or a sideways push of 6 kg at the top of the case | Bracket, on four screws | 3.5 |
   | Own weight for 10 years | Bracket | 4.1 |
   | Clamped on a level rail with 12 kg for 10 years | Bracket / clamp | 2.2 / 2.8 |
   | Clamped on an upright post with 12 kg for 10 years | Bracket / clamp | 2.4 / 2.2 |
@@ -308,7 +356,7 @@ This design is free to take and improve. What we would do next:
 - Correct the sun's error in the program, from the panel's charging and a measured curve.
 - Drop the sensor on its cord, hot and after a year in the sun, and make the cord easier to open for service.
 - Measure the cell's temperature, and stop charging when it is too cold or too hot, by USB as well.
-- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Move from our carrier board to one board with its own certified radio module, and seal the case with a gasket and a vent.
 - Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (a starting point: we have not checked the design against them)
@@ -330,6 +378,7 @@ This design is free to take and improve. What we would do next:
 | [`firmware/balcony_sensor`](firmware/balcony_sensor) | The program. `balcony_sensor.ino`, `climate_logic.h` and `sht_sensor.h` are about the air. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, parts list |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
