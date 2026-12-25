@@ -14,6 +14,9 @@ part "Shield ring" {
   param skin = 2 mm in 1.6..3 mm "Thickness of the skirt"
   param boss_d = 8 mm in 7..9 mm "Screw post diameter"
   // Four M3 screws hold the whole stack, 44 x 20 mm apart
+  param cord_d = 3.4 mm in 2.4..4 mm "Safety cord hole diameter"
+  // The safety cord goes down through all five plates, outside the sensor's room
+  let cords = [[-37 mm, 0], [37 mm, 0]]
   let screws = [[-22 mm, -10 mm], [22 mm, -10 mm], [22 mm, 10 mm], [-22 mm, 10 mm]]
   let flat_r = flat_d / 2
   let slant = skin * sqrt(2)
@@ -29,6 +32,8 @@ part "Shield ring" {
   // The room for the sensor goes right through the stack
   room = hole(louvre.top, at: [0, 0], d: open_d)
   screw_holes = hole(louvre.top, at: screws, d: 3.4 mm)
+  sketch cord_plan on xy { cords = repeat(circle(d: cord_d), at: cords) }
+  cord_holes = cut(cord_plan, depth: 20 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame next = place(origin: [0, 0, -pitch], z: [0, 0, 1])

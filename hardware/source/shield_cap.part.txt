@@ -32,6 +32,9 @@ part "Shield cap with sensor holder" {
 
   cable = hole(louvre.top, at: [0, 0], d: cable_d)
   screw_holes = hole(louvre.top, at: ring.screws, d: 3.4 mm)
+  // The safety cord goes through here, so that it also holds this part
+  sketch cord_plan on xy { cords = repeat(circle(d: ring.cord_d), at: ring.cords) }
+  cord_holes = cut(cord_plan, depth: 20 mm)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame next = place(origin: [0, 0, -ring.pitch], z: [0, 0, 1])

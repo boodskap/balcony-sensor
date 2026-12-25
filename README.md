@@ -12,7 +12,7 @@ A small solar sensor that you can print and build yourself. It tells you the tem
 - **Temperature and humidity outdoors**, every 15 minutes, and within about five minutes when the temperature has changed by 1.5 °C or the humidity by 10 points.
 - **A vented shield around the sensor.** It is made to keep sun and rain off while the air passes through.
 - **Runs on sunlight.** A small panel on top charges a 500 mAh battery inside.
-- **Goes on a wall, a rail or a post.** One bracket takes wall screws, a clamp for a level rail, or two straps for an upright post. A safety cord goes round its arm.
+- **Goes on a wall, a rail or a post.** One bracket takes wall screws, a clamp for a level rail, or two straps for an upright post. One safety cord runs through every outer part.
 - **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
 - **Easy to build.** One sensor board with four wires, and no part that needs supports to print.
 
@@ -54,10 +54,10 @@ The electronics cost about **₹2,370**, plus about ₹740 for printing and asse
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | **Printing and assembly** | | **740 (est.)** |
-| ASA filament, white, about 260 g (190 g without the rail clamp) | | 290 |
+| ASA filament, white, about 270 g (about 200 g without the rail clamp) | | 290 |
 | Stainless screws: M3 × 50 mm pan head with locking (nyloc) nuts (4), M2.5 × 14 mm pan head (3), M2.5 × 10 mm pan head (8), M2.5 × 12 mm countersunk with nuts (4) | | 150 |
 | For a rail: M4 × 50 mm pan head bolts with washers and locking nuts (4), and a strip of 2 mm rubber | | 60 |
-| Safety cord: 1 m of 1.5 to 2 mm stainless wire rope, with two clamps for it | | 40 |
+| Safety cord: 2 m of 2 mm braided polyester for outdoor use | | 40 |
 | Four push-on jumper wires (female, 2.54 mm) and a 4-pin header, neutral-cure silicone, clear varnish, foam tape, thin cable ties, heat-shrink | | 200 |
 
 Boards with an SHT30, SHT35, SHT40, SHT41 or SHT45 work too, and the program finds out by itself which one it has. The board needs its own pull-up resistors on SDA and SCL, which boards of this kind normally have. It has to be at most 13 mm wide, or make `holder_w` in [`shield_cap.part.txt`](hardware/source/shield_cap.part.txt) wider. A DHT11, DHT22 or AHT20 does not work with this program.
@@ -75,7 +75,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `shield_ring_print_3` | 3 | 3, solid | |
 | `shield_cap_with_sensor_holder` | 1 | 3, solid | |
 | `shield_bottom` | 1 | 3, solid | |
-| `base`, `sunshade` | 1 each | 4, 30% | The solar case, shared with other sensors |
+| `base`, `sunshade` | 1 each | 4, 30% | The solar case, shared with other sensors. This sunshade has eyes for the safety cord |
 | `hood` | 1 | 4, 20% | |
 | `tray` | 1 | 3, 40% | |
 | `spacer_print_4` | 4 | solid | |
@@ -141,24 +141,36 @@ Do all the soldering before the battery comes near. A hot iron or a slipped wire
 
 **The bracket**
 
-![Side view of the bracket on a rail, with the clamp behind it and the cord round the arm](docs/images/clamp.png)
+![Side view of the bracket on a rail, with the clamp behind it](docs/images/clamp.png)
 
 8. Fix the bracket first, because the case and the shield will cover its screws.
    - **Level rail**, up to 40 mm high: put a rubber strip on both sides of the rail and the clamp behind it. The four M4 bolts go through the wall holes, two above and two below the rail, with washers and locking nuts at the back. Tighten them crosswise until the rubber is just squeezed. The bolts must be at least 35 mm longer than the rail is thick, so 50 mm ones do for up to 15 mm.
    - **Wall**: use the four 50 mm pan head screws, in brick or concrete. Plaster alone does not count.
    - **Upright post**: lead one strap through the upper pair of slots and one through the lower pair, and tighten both. Do not hang it from a level rail by straps: the arm is in their way, and it can slip.
-9. Put the safety cord **round the arm**, close to the plate, and close the loop with a wire rope clamp. Fix the other end, with little slack, to something that does not depend on the bracket: another part of the railing, or the screw eye in the wall. Use wire rope and not plain cord, which sunlight weakens without showing it.
 
 **Putting it together**
 
-10. Press the four M3 locking nuts into the pockets on top of the arm, with their plastic ring up. A dab of silicone holds them.
-11. Put a ring of silicone around the arm's middle hole. Screw the case base on from below with four M2.5 × 10 mm screws.
-12. Put a ring of silicone around the hole on top of the cap. Push the four wires up through the arm and the base, one after the other, and plug them onto the header. Check each one against the table.
-13. Hold cap, three rings and bottom together, and push the M3 × 50 mm screws up through all of them into the nuts. Tighten them gently, crosswise. You should feel the nuts' plastic ring grip. Do not use thread glue, which can crack ASA.
-14. Plug in the battery and close the hood with four M2.5 × 10 mm screws, each with a dab of silicone.
-15. Pull firmly on the case and on the shield. Nothing may move.
+9. Press the four M3 locking nuts into the pockets on top of the arm, with their plastic ring up. A dab of silicone holds them.
+10. Put a ring of silicone around the arm's middle hole. Screw the case base on from below with four M2.5 × 10 mm screws.
+11. Put a ring of silicone around the hole on top of the cap. Push the four wires up through the arm and the base, one after the other, and plug them onto the header. Check each one against the table.
+12. Hold cap, three rings and bottom together, and push the M3 × 50 mm screws up through all of them into the nuts. Tighten them gently, crosswise. You should feel the nuts' plastic ring grip. Do not use thread glue, which can crack ASA.
+13. Plug in the battery and close the hood with four M2.5 × 10 mm screws, each with a dab of silicone.
+14. Pull firmly on the case and on the shield. Nothing may move.
 
-To clean the shield, take out the four M3 screws from below. The rings come off without opening the case, and the cap stays on its wires. Do this only with nobody below, or take the whole sensor down first, because the cord does not hold loose rings and screws. Fit new locking nuts when the old ones turn easily.
+**The safety cord**
+
+![Front view: the cord runs through the shield, round the case and through the sunshade's eyes](docs/images/cord.png)
+
+One cord is meant to catch the case, the shield and the sunshade if their screws let go, and the whole sensor if the bracket does.
+
+15. Start under the shield. Lead the cord along the bar of the shield's bottom and up through the holes at both sides, through all five plates.
+16. On each side go up past the case, **up through the front hole of the sunshade's eye and down through its back hole**. Then lead it over the case, in the gap under the sunshade, between the middle sleeve and the back spacers.
+17. Pull the loop snug, so that nothing could drop by more than about 5 mm, and tie both ends together beside the case with a double overhand knot. Leave one end long. Melt the cut ends.
+18. Tie the long end, with less than 10 cm of slack, to something that does not depend on the bracket: another part of the railing, or the screw eye in the wall. Tug hard on every knot.
+
+Use polyester cord sold for outdoor use. Sunlight weakens nylon, polypropylene and cotton faster, and a closed loop of steel rope could disturb the antenna. To open the hood for charging, untie the loop indoors and tie it again after.
+
+To clean the shield, take out the four M3 screws from below. The rings come off without opening the case, and the cap stays on its wires. You have to untie the cord for it, so take the whole sensor down first. Afterwards put the cord back as before. Fit new locking nuts when the old ones turn easily.
 
 ## Where to put it
 
@@ -230,14 +242,14 @@ To charge by USB, take the hood off in a dry place. The heat switch stops chargi
 
 ## Using the shield elsewhere
 
-The shield is a unit of its own, meant to go on a weather station too. It hangs by four M3 screws in a rectangle of 44 × 20 mm, needs one 6 mm hole for the wires, and is 82 mm wide and 51 mm high. All its parts take their sizes from [`shield_ring.part.txt`](hardware/source/shield_ring.part.txt), so a change there changes the cap and the bottom too. More rings make it taller: each adds 10 mm, also to the screws.
+The shield is a unit of its own, meant to go on a weather station too. It hangs by four M3 screws in a rectangle of 44 × 20 mm, needs one 6 mm hole for the wires, and is 82 mm wide and 51 mm high. All its parts take their sizes from [`shield_ring.part.txt`](hardware/source/shield_ring.part.txt), so a change there changes the cap and the bottom too. The two holes in each skirt, 74 mm apart, are for a safety cord. More rings make it taller: each adds 10 mm, also to the screws.
 
 In the program, [`sht_sensor.h`](firmware/balcony_sensor/sht_sensor.h) reads the chip, and [`climate_logic.h`](firmware/balcony_sensor/climate_logic.h) does the arithmetic without any Arduino code.
 
 ## Limits and cautions
 
-- **It must not fall.** Even 300 g from the third floor can injure someone badly. Hang it on the inner side of the railing, never above a street or a path. Fit the safety cord, and check the bolts, the straps and the cord after storms and twice a year. The cord is meant to catch the arm with what is screwed to it. It does not hold the shield or the case if their own screws let go.
-- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on the case with 6 kg and the side wind of a 180 km/h storm together, and an allowance for hot plastic, gave an estimated 3.7 times the strength it needs on four wall screws. The rail clamp, tightened with 40 kg for months in the heat, gave 2.5 times. Straps, screws, the wall, the grip on the rail, shaking and poor prints were not checked.
+- **It must not fall.** Even 300 g from the third floor can injure someone badly. Hang it on the inner side of the railing, never above a street or a path. Fit the safety cord, and check the bolts, the straps and the cord after storms and twice a year. Change the cord every year, because sunlight weakens it. The cord is meant to catch every outer part, but nobody has tried it with a real fall. Loose screws and the solar panel, which is only bonded in, can still drop.
+- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on the case with 6 kg and the side wind of a 180 km/h storm together, and an allowance for hot plastic, gave an estimated 3.7 times the strength it needs on four wall screws. The rail clamp, tightened with 40 kg for months in the heat, gave 2.5 times. The parts that the cord holds gave 5.6 times for the shield's bottom, with a pull of 8 kg, and 2.3 times for the sunshade's eyes, with 4 kg. The cord, its knots, straps, screws, the wall, the grip on the rail, shaking and poor prints were not checked.
 - **Too warm in still, hot sun.** See [How it works](#how-it-works).
 - **Humidity near 100%.** In fog and long rain, dew forms on the sensor and it can read 100% for hours after. After weeks of damp it may read a little too high until it has dried.
 - **Rain with strong wind** can blow in through the gaps. The varnish is there for that.
@@ -266,7 +278,7 @@ This design is free to take and improve. What we would do next:
 - Mould the rings from a white plastic made for shields, dark on the inside, and add a fine insect mesh.
 - Use the chip's own heater to dry it after long damp.
 - Correct the sun's error in the program, from the panel's charging and a measured curve.
-- Tether the case and the shield too, not only the arm.
+- Drop the sensor on its cord, hot and after a year in the sun, and make the cord easier to open for service.
 - Measure the cell's temperature, and stop charging when it is too cold or too hot, by USB as well.
 - Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
 - Give every unit its own radio key at the factory.

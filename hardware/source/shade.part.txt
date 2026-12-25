@@ -1,5 +1,5 @@
 partdown 3
-part "Sunshade and panel frame" {
+part "Sunshade with cord eyes" {
   use base = part("base.part")
   material "ASA" (density: 1070 kg/m3)
   color "#ece9e1"
@@ -14,6 +14,15 @@ part "Sunshade and panel frame" {
   sketch plan on xy { outline = rect(base.length, base.width, corner: 8 mm) }
   tray = extrude(plan, floor_t + panel_t + 0.4 mm)
   rim_edge = chamfer(edges(tray.top, tray.sides), 0.8 mm)
+  // Two eyes at the ends: the safety cord goes up through one hole and down through the other
+  sketch eye_plan on xy {
+    eyes = repeat(rect(12 mm, 17 mm, corner: 4 mm), at: [[-base.length / 2 - 2.5 mm, 3 mm], [base.length / 2 + 2.5 mm, 3 mm]])
+  }
+  eyes = extrude(eye_plan, 4 mm)
+  sketch eye_holes_plan on xy(4 mm) {
+    holes = repeat(circle(d: 3.4 mm), at: [[-base.length / 2 - 4 mm, -1 mm], [-base.length / 2 - 4 mm, 7 mm], [base.length / 2 + 4 mm, -1 mm], [base.length / 2 + 4 mm, 7 mm]])
+  }
+  eye_holes = cut(eye_holes_plan, depth: 4 mm)
   // Recess that the panel is bonded into
   sketch panel_plan on tray.top { pocket = rect(panel_x + 0.8 mm, panel_y + 0.8 mm) }
   recess = cut(panel_plan, depth: panel_t + 0.4 mm)
