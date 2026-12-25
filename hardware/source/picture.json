@@ -1,0 +1,49 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {"bracket": "blue", "clamp": "blue", "tray": "teal", "battery": "lipo", "radio": "xiao_radio", "panel": "solar_panel", "sensor": "board", "heat_switch": "cream", "screws": "steel", "bolts_*": "steel"},
+ "cutaway": {
+  "cut": ["bracket", "clamp", "strip_*", "base", "tray", "hood", "shade", "wire_sleeve", "spacers", "panel", "cap", "ring_*", "bottom", "screws", "bolts_*", "rail", "cord"],
+  "plane": {"axis": "x", "at": 0, "remove": "-"},
+  "view": [-1, -0.22, 0.16],
+  "scene": [
+   {"name": "rail", "box": [150, 12, 38], "at": [30, 68, 2], "look": "dark", "round": 2},
+   {"name": "strip_a", "box": [60, 2, 38], "at": [0, 61, 2], "look": "rubber"},
+   {"name": "strip_b", "box": [60, 2, 38], "at": [0, 75, 2], "look": "rubber"},
+   {"name": "cord", "cylinder": [1, 74], "axis": "x", "at": [0, 0, -61.6], "look": "orange"}
+  ],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery"],
+   "hood": ["Printed case", "sheds rain"],
+   "radio": ["XIAO + LoRa radio", "sends the readings"],
+   "battery": ["LiPo battery", "under the tray"],
+   "bracket": ["Bracket", "holds case and shield"],
+   "rail": ["Balcony rail", "up to 40 mm high"],
+   "clamp": ["Rail clamp", "four bolts, for a rail only"],
+   "sensor": ["Sensor board", "temperature and humidity"],
+   "ring_b": ["Shield rings", "shade it, let air through"],
+   "cord": ["Safety cord", "loops round the sensor"]
+  }
+ },
+ "exploded": {
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", "radio", "tray", ["battery", "heat_switch"], "base", ["bracket", "clamp", "bolts_high", "bolts_low"], "cap", "sensor", "ring_a", "ring_b", "ring_c", "bottom", "screws"],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed, with eyes for the cord"],
+   "spacers": ["Spacers", "printed, air gap for cooling"],
+   "hood": ["Hood", "printed"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "bracket": ["Bracket", "printed"],
+   "clamp": ["Rail clamp", "printed, for a rail only"],
+   "cap": ["Shield cap", "printed, holds the sensor"],
+   "sensor": ["Sensor board", "GY-SHT31-D"],
+   "ring_b": ["Three shield rings", "printed"],
+   "bottom": ["Shield bottom", "printed"],
+   "screws": ["Four screws", "M3 × 50 mm, locking nuts"]
+  }
+ }
+}

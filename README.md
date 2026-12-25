@@ -28,11 +28,17 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Check it](#check-it) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the balcony sensor clamped to a balcony rail](docs/images/cutaway.png)
+
+![Exploded view of the balcony sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
 
 ## How it works
-
-![Section through the sensor, with its parts named](docs/images/inside.png)
 
 A thermometer in the sun measures how hot the sun makes it, not how warm the air is. So the sensor hangs in the middle of a stack of white rings. Each ring slopes down and out and covers the top of the next one. That blocks the straight way in for sunlight and falling rain, and leaves a gap of about 5 mm for the air. The top is closed and the bottom has only small drain holes, so that light from a bright floor is kept out too.
 
