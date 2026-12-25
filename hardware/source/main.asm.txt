@@ -1,0 +1,42 @@
+partdown 3
+assembly "Balcony sensor" {
+  use bracket = part("bracket.part")
+  use base = part("base.part")
+  use tray = part("tray.part")
+  use hood = part("hood.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use cap = part("shield_cap.part")
+  use ring_a = part("shield_ring.part")
+  use ring_b = part("shield_ring.part")
+  use ring_c = part("shield_ring.part")
+  use bottom = part("shield_bottom.part")
+  use sensor = part("sensor.part")
+  use screws = part("screw_m3.part", copies: 4)
+
+  // Shared solar housing with the electronics
+  joint base_on = fixed(bracket.case_seat, base.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint battery_in = fixed(base.home, battery.foot, offset_a: place(origin: [0, 0, 9.75 mm], z: [0, 0, 1]))
+  joint switch_in = fixed(base.home, heat_switch.foot, offset_a: place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1]))
+  joint radio_in = fixed(base.home, radio.foot, offset_a: place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1]))
+
+  // The shield: a unit of its own that hangs by four M3 screws
+  joint cap_on = fixed(bracket.shield_seat, cap.seat, same_way: true)
+  joint ring_a_on = fixed(cap.next, ring_a.seat, same_way: true)
+  joint ring_b_on = fixed(ring_a.next, ring_b.seat, same_way: true)
+  joint ring_c_on = fixed(ring_b.next, ring_c.seat, same_way: true)
+  joint bottom_on = fixed(ring_c.next, bottom.seat, same_way: true)
+  joint sensor_in = fixed(cap.board, sensor.foot)
+  joint screws_in = fixed(bottom.heads, screws.under_head)
+}

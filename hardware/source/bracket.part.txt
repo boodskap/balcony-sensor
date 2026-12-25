@@ -1,0 +1,55 @@
+partdown 3
+part "Wall and railing bracket" {
+  use base = part("base.part")
+  use ring = part("shield_ring.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+
+  // why: 8 mm was too weak across the layers in the storm test
+  param thick = 10 mm in 8..12 mm "Arm thickness"
+  // why: 8 mm with one low screw came apart between the layers in the storm test
+  param plate = 10 mm in 8..14 mm "Wall plate thickness"
+  param wide = 60 mm in 56..74 mm "Width"
+  param stand_off = 60 mm in 52..80 mm "Sensor centre to wall"
+  param up = 40 mm in 38..46 mm "Wall plate above the arm"
+  param down = 38 mm in 30..60 mm "Wall plate below the arm's top"
+  let front = -base.width / 2
+  let face = stand_off - plate
+
+  // Seen from the side: an arm under the case, and a plate against the wall.
+  // why: printed lying on this side, so the layers run along the arm and it needs no supports
+  sketch side_view on yz(-wide / 2) {
+    outline = polygon([[front, -thick], [face, -thick], [face, -down], [stand_off, -down], [stand_off, up], [face, up], [face, 0], [front, 0]], corner: [2 mm, 8 mm, 2 mm, 0.5 mm, 0.5 mm, 2 mm, 14 mm, 0.5 mm])
+  }
+  body = extrude(side_view, wide)
+
+  // Standard mount: M2.5 x 10 screws come up into the base
+  case_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+  // The shield's four M3 screws end in nuts that sit under the case
+  shield_screws = hole(body.top.near([0, 0, 0]), at: ring.screws, d: 3.4 mm)
+  sketch nut_plan on xy { nuts = repeat(ngon(6, across: 5.8 mm), at: ring.screws) }
+  nut_seats = cut(nut_plan, depth: thick - 5 mm)
+  // The sensor's cable goes straight down
+  cable = hole(body.top.near([0, 0, 0]), at: [0, 0], d: 7 mm)
+
+  // Four wall screws, reached before the case is on
+  wall_screws = hole(body.front.near([0, face, 30 mm]), at: [[-17 mm, 27 mm], [17 mm, 27 mm]], d: 4.8 mm)
+  low_screws = hole(body.front.near([0, face, -30 mm]), at: [[-18 mm, -22 mm], [18 mm, -22 mm]], d: 4.8 mm)
+  // Slots for clamps or cable ties up to 9 mm wide: the upper and lower pair for a flat rail or
+  // pipe, the side pairs for an upright post
+  sketch strap_plan on xz(-stand_off) {
+    level = repeat(rect(10 mm, 3.5 mm, corner: 1 mm), at: [[-10 mm, 35 mm], [10 mm, 35 mm], [-6.5 mm, -32 mm], [6.5 mm, -32 mm]])
+    upright = repeat(rect(3.5 mm, 10 mm, corner: 1 mm), at: [[-26 mm, 22 mm], [26 mm, 22 mm], [-26 mm, -24 mm], [26 mm, -24 mm]])
+  }
+  straps = cut(strap_plan, depth: plate * 2.5, both: true)
+  // Hole for a safety cord, meant to keep it from dropping off a balcony when a strap gives way.
+  // why: in the arm it was the first place to break
+  cord = hole(body.front.near([0, face, 35 mm]), at: [24.5 mm, 34.5 mm], d: 5 mm)
+
+  frame case_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame shield_seat = place(origin: [0, 0, -thick], z: [0, 0, 1])
+  frame wall = place(origin: [0, stand_off, 0], z: [0, 1, 0])
+  frame print_bed = place(body.left, at: [10 mm, 0])
+}
