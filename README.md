@@ -12,7 +12,7 @@ A small solar sensor that you can print and build yourself. It tells you the tem
 - **Temperature and humidity outdoors**, every 15 minutes, and within about five minutes when the temperature has changed by 1.5 °C or the humidity by 10 points.
 - **A vented shield around the sensor.** It is made to keep sun and rain off while the air passes through.
 - **Runs on sunlight.** A small panel on top charges a 500 mAh battery inside.
-- **Goes on a wall, a rail or a post.** One bracket has holes for screws and slots for straps, and a hole for a safety cord.
+- **Goes on a wall, a rail or a post.** One bracket takes wall screws, a clamp for a level rail, or two straps for an upright post. A safety cord goes round its arm.
 - **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
 - **Easy to build.** One sensor board with four wires, and no part that needs supports to print.
 
@@ -40,27 +40,29 @@ A thermometer in the sun measures how hot the sun makes it, not how warm the air
 
 ## Parts and cost
 
-The electronics cost about **₹2,370**, plus about ₹560 for printing and assembly, so about **₹2,930** in all. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
+The electronics cost about **₹2,370**, plus about ₹740 for printing and assembly, so about **₹3,110** in all. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
 
 | Part | Qty | About ₹ |
 |---|---|---|
 | **Electronics** | | **2,374** |
 | Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
 | GY-SHT31-D temperature and humidity board ([Probots](https://probots.co.in/gy-sht31-d-digital-temperature-humidity-sensor-module-i2c.html)) | 1 | 399 |
-| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board and the plug below already on it, if you can get it (price of a similar cell) | 1 | 299 |
 | JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
 | Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
 | KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
-| **Printing and assembly** | | **560 (est.)** |
-| ASA filament, white, about 190 g | | 210 |
-| Stainless screws: M3 × 50 mm pan head with nuts and washers (4), M2.5 × 10 mm pan head (11), M2.5 × 12 mm countersunk with nuts (4) | | 150 |
+| **Printing and assembly** | | **740 (est.)** |
+| ASA filament, white, about 260 g (190 g without the rail clamp) | | 290 |
+| Stainless screws: M3 × 50 mm pan head with locking (nyloc) nuts (4), M2.5 × 14 mm pan head (3), M2.5 × 10 mm pan head (8), M2.5 × 12 mm countersunk with nuts (4) | | 150 |
+| For a rail: M4 × 50 mm pan head bolts with washers and locking nuts (4), and a strip of 2 mm rubber | | 60 |
+| Safety cord: 1 m of 1.5 to 2 mm stainless wire rope, with two clamps for it | | 40 |
 | Four push-on jumper wires (female, 2.54 mm) and a 4-pin header, neutral-cure silicone, clear varnish, foam tape, thin cable ties, heat-shrink | | 200 |
 
 Boards with an SHT30, SHT35, SHT40, SHT41 or SHT45 work too, and the program finds out by itself which one it has. The board needs its own pull-up resistors on SDA and SCL, which boards of this kind normally have. It has to be at most 13 mm wide, or make `holder_w` in [`shield_cap.part.txt`](hardware/source/shield_cap.part.txt) wider. A DHT11, DHT22 or AHT20 does not work with this program.
 
-You also need two steel straps or strong UV-proof cable ties up to 9 mm wide, or four 4 mm screws with wall plugs, and a metre of 3 mm cord.
+For a wall you need instead four stainless 4 × 50 mm **pan head** screws, with heads up to 8 mm wide, and 40 mm wall plugs, plus a screw eye with a plug of its own for the cord. Do not use countersunk screws: their heads work like wedges and can split the print. For an upright post you need two steel straps up to 9 mm wide.
 
 ## Printing
 
@@ -69,6 +71,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | File | Copies | Walls, infill | |
 |---|---|---|---|
 | `wall_and_railing_bracket` | 1 | 5, 60% | Prints lying on its side, which makes the arm strong. Do not turn it |
+| `rail_clamp` | 1 | 5, solid | Only for a level rail |
 | `shield_ring_print_3` | 3 | 3, solid | |
 | `shield_cap_with_sensor_holder` | 1 | 3, solid | |
 | `shield_bottom` | 1 | 3, solid | |
@@ -78,7 +81,7 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `spacer_print_4` | 4 | solid | |
 | `wire_sleeve` | 1 | solid | |
 
-Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. **Print the shield in white.** A dark one gets hot and spoils the reading.
+Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. **Print the shield and the case in white.** A dark shield spoils the reading, and a dark case heats the battery.
 
 ## Wiring
 
@@ -129,21 +132,33 @@ First load the firmware and try everything on the table.
 
 **The case**
 
-4. Tape the battery to the case base with the heat switch touching it, then screw the tray over them with three M2.5 × 10 mm screws.
-5. Solder a 4-pin header to D0, D6, D7 and GND with short wires. Strap both boards to the tray and finish the wiring. Stick the LoRa antenna flat inside the hood's long wall.
-6. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
+Do all the soldering before the battery comes near. A hot iron or a slipped wire can set a LiPo cell on fire.
 
-**On the bracket**
+4. Solder a 4-pin header to D0, D6, D7 and GND with short wires. Finish the wiring of both boards, and strap them to the tray.
+5. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell. Then check + and − with a meter, against the diagram.
+6. Tape the battery to the case base with the heat switch touching it, unplugged. Screw the tray over them with the three M2.5 × **14 mm** screws. The 10 mm ones hardly reach the base.
+7. Stick the LoRa antenna flat inside the hood's long wall. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
 
-7. **For a wall**, screw the bracket on now, because the case and the shield will cover its screws. **For a rail or a post**, thread the straps through their slots now.
-8. Press the four M3 nuts into the pockets on top of the arm. A dab of silicone holds them.
-9. Put a ring of silicone around the arm's middle hole. Screw the case base on from below with four M2.5 × 10 mm screws.
-10. Put a ring of silicone around the hole on top of the cap. Push the four wires up through the arm and the base, one after the other, and plug them onto the header. Check each one against the table.
-11. Hold cap, three rings and bottom together, and push the M3 × 50 mm screws up through all of them into the nuts. Tighten them gently, crosswise.
-12. Plug in the battery and close the hood with four M2.5 × 10 mm screws.
-13. Tie the cord through the round hole in the bracket's upper corner **and around something firm**, such as the railing.
+**The bracket**
 
-To clean the shield, take out the four M3 screws from below. The rings come off without opening the case, and the cap stays on its wires.
+![Side view of the bracket on a rail, with the clamp behind it and the cord round the arm](docs/images/clamp.png)
+
+8. Fix the bracket first, because the case and the shield will cover its screws.
+   - **Level rail**, up to 40 mm high: put a rubber strip on both sides of the rail and the clamp behind it. The four M4 bolts go through the wall holes, two above and two below the rail, with washers and locking nuts at the back. Tighten them crosswise until the rubber is just squeezed. The bolts must be at least 35 mm longer than the rail is thick, so 50 mm ones do for up to 15 mm.
+   - **Wall**: use the four 50 mm pan head screws, in brick or concrete. Plaster alone does not count.
+   - **Upright post**: lead one strap through the upper pair of slots and one through the lower pair, and tighten both. Do not hang it from a level rail by straps: the arm is in their way, and it can slip.
+9. Put the safety cord **round the arm**, close to the plate, and close the loop with a wire rope clamp. Fix the other end, with little slack, to something that does not depend on the bracket: another part of the railing, or the screw eye in the wall. Use wire rope and not plain cord, which sunlight weakens without showing it.
+
+**Putting it together**
+
+10. Press the four M3 locking nuts into the pockets on top of the arm, with their plastic ring up. A dab of silicone holds them.
+11. Put a ring of silicone around the arm's middle hole. Screw the case base on from below with four M2.5 × 10 mm screws.
+12. Put a ring of silicone around the hole on top of the cap. Push the four wires up through the arm and the base, one after the other, and plug them onto the header. Check each one against the table.
+13. Hold cap, three rings and bottom together, and push the M3 × 50 mm screws up through all of them into the nuts. Tighten them gently, crosswise. You should feel the nuts' plastic ring grip. Do not use thread glue, which can crack ASA.
+14. Plug in the battery and close the hood with four M2.5 × 10 mm screws, each with a dab of silicone.
+15. Pull firmly on the case and on the shield. Nothing may move.
+
+To clean the shield, take out the four M3 screws from below. The rings come off without opening the case, and the cap stays on its wires. Do this only with nobody below, or take the whole sensor down first, because the cord does not hold loose rings and screws. Fit new locking nuts when the old ones turn easily.
 
 ## Where to put it
 
@@ -221,14 +236,14 @@ In the program, [`sht_sensor.h`](firmware/balcony_sensor/sht_sensor.h) reads the
 
 ## Limits and cautions
 
-- **It must not fall.** Tie the safety cord, and check the straps after storms and once a year. Do not hang it outside a railing above a street or a path.
-- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on the case with 6 kg and the side wind of a 180 km/h storm together, and an allowance for hot plastic, gave an estimated 3.7 times the strength it needs on four wall screws. Straps, screws, the wall, shaking and poor prints were not checked.
+- **It must not fall.** Even 300 g from the third floor can injure someone badly. Hang it on the inner side of the railing, never above a street or a path. Fit the safety cord, and check the bolts, the straps and the cord after storms and twice a year. The cord is meant to catch the arm with what is screwed to it. It does not hold the shield or the case if their own screws let go.
+- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on the case with 6 kg and the side wind of a 180 km/h storm together, and an allowance for hot plastic, gave an estimated 3.7 times the strength it needs on four wall screws. The rail clamp, tightened with 40 kg for months in the heat, gave 2.5 times. Straps, screws, the wall, the grip on the rail, shaking and poor prints were not checked.
 - **Too warm in still, hot sun.** See [How it works](#how-it-works).
 - **Humidity near 100%.** In fog and long rain, dew forms on the sensor and it can read 100% for hours after. After weeks of damp it may read a little too high until it has dried.
 - **Rain with strong wind** can blow in through the gaps. The varnish is there for that.
 - **Insects.** The gaps are open to small insects and spiders. Look inside every few months, and brush dust off the panel.
 - **Not for official weather records,** and not a safety device for people, animals or stored goods.
-- **Battery.** Do not use a swollen, dented or unprotected cell.
+- **Battery.** Do not use a swollen, dented or unprotected cell. In hot, still sun the case may reach 50 °C or more, which ages the cell, so look at it twice a year and replace it when it swells, or after two years. Nothing stops it from charging below 0 °C, which harms the cell, so do not use it where it freezes.
 - **The case** sheds rain but is not sealed against standing water.
 - **Lightning.** Do not make it the highest point, and stay away from it in a storm.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
@@ -242,7 +257,7 @@ This design is free to take and improve. What we would do next:
 
 - The error in the sun, beside a reference with a fan, at different wind speeds and for a whole summer.
 - Rain driven by wind, and a monsoon outdoors, with the board looked at afterwards.
-- The bracket and its straps with real loads, heat and shaking.
+- The bracket, its clamp and its straps with real loads, heat and shaking.
 - Radio range, battery life in bright shade, and the fit of the printed parts.
 
 **Improve**
@@ -251,6 +266,8 @@ This design is free to take and improve. What we would do next:
 - Mould the rings from a white plastic made for shields, dark on the inside, and add a fine insect mesh.
 - Use the chip's own heater to dry it after long damp.
 - Correct the sun's error in the program, from the panel's charging and a measured curve.
+- Tether the case and the shield too, not only the arm.
+- Measure the cell's temperature, and stop charging when it is too cold or too hot, by USB as well.
 - Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
 - Give every unit its own radio key at the factory.
 

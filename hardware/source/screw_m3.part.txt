@@ -1,7 +1,7 @@
 partdown 3
 part "Shield screw" {
   bought
-  designation "Stainless pan head screw M3 x 50 mm, with nut"
+  designation "Stainless pan head screw M3 x 50 mm, with locking nut"
   material "304 stainless"
   color "#b9bec4"
   param length = 50 mm in 40..70 mm "Length"

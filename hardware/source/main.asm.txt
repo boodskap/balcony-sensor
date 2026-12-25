@@ -18,6 +18,10 @@ assembly "Balcony sensor" {
   use bottom = part("shield_bottom.part")
   use sensor = part("sensor.part")
   use screws = part("screw_m3.part", copies: 4)
+  use clamp = part("rail_clamp.part")
+  use bolts_high = part("bolt_m4.part", copies: 2)
+  use bolts_low = part("bolt_m4.part", copies: 2)
+  param rail = 16 mm in 4..40 mm "Thickness of the rail in the clamp"
 
   // Shared solar housing with the electronics
   joint base_on = fixed(bracket.case_seat, base.home, same_way: true)
@@ -39,4 +43,9 @@ assembly "Balcony sensor" {
   joint bottom_on = fixed(ring_c.next, bottom.seat, same_way: true)
   joint sensor_in = fixed(cap.board, sensor.foot)
   joint screws_in = fixed(bottom.heads, screws.under_head)
+
+  // Only for a level rail: the clamp goes behind it
+  joint clamp_on = fixed(bracket.wall, clamp.grip, offset_a: place(origin: [0, 0, rail], z: [0, 0, 1]), same_way: true)
+  joint bolts_high_in = fixed(bracket.bolts_high, bolts_high.under_head)
+  joint bolts_low_in = fixed(bracket.bolts_low, bolts_low.under_head)
 }
