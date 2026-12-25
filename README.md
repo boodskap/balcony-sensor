@@ -108,12 +108,20 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Panel − | GND |
 | Battery +, through the plug | XIAO BAT+ pad |
 | Battery −, through the plug | XIAO BAT− pad |
-| Sensor board VIN (or VCC) | D0 |
+| Sensor board VIN (or VCC) | D0, on the XIAO itself, with its [pin cut](#cut-pin-d0-before-you-join-the-boards) |
 | Sensor board GND | GND |
 | Sensor board SCL | D6 |
 | Sensor board SDA | D7 |
 
-VIN goes to D0 and not to 3V3, because the program switches the sensor off between readings. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+VIN goes to D0 and not to 3V3, because the program switches the sensor off between readings. **Cut the pin of D0 first**, as below. The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+### Cut pin D0 before you join the boards
+
+The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small button from D0 to GND. The program holds D0 low between readings, so with the pin connected about 0.33 mA would flow all the time. That is about 8 mAh a day, more than the rest of the sensor uses. Pressing the button could also short D0 while it powers the sensor. We found this in Seeed's board files, not on real boards.
+
+1. With the USB socket at the top, D0 is the first pin on the left. Cut that one pin of the XIAO flush with its black strip, so that it cannot enter the radio board. If the pin strip is not soldered yet, pull that pin out of it instead.
+2. Solder the wire to D0 on the XIAO itself.
+3. Join the two boards. With no battery, no USB and no sensor board connected, measure between D0 and 3V3. **The meter must not show about 10 kΩ.** If it does, the pin still touches.
 
 ## Loading the firmware
 
@@ -131,7 +139,7 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Assembly
 
-First load the firmware and try everything on the table.
+[Cut pin D0](#cut-pin-d0-before-you-join-the-boards) before you join the two boards. Then load the firmware and try everything on the table before you put it in the case.
 
 **The sensor**
 
@@ -143,7 +151,7 @@ First load the firmware and try everything on the table.
 
 Do all the soldering before the battery comes near. A hot iron or a slipped wire can set a LiPo cell on fire.
 
-4. Solder a 4-pin header to D0, D6, D7 and GND with short wires. Finish the wiring of both boards, and strap them to the tray.
+4. Solder the battery lead to the BAT pads. Then [cut pin D0](#cut-pin-d0-before-you-join-the-boards), and solder a 4-pin header to D0, D6, D7 and GND with short wires. Join the radio board, **do the meter check of D0**, finish the wiring and strap both boards to the tray.
 5. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell.
 6. Tape the battery to the case base with the heat switch touching it, unplugged. Screw the tray over them with the three M2.5 × **14 mm** screws. The 10 mm ones hardly reach the base.
 7. Stick the LoRa antenna flat inside the hood's long wall. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
@@ -245,7 +253,7 @@ The sensor keeps within 30 seconds of sending a day, which is The Things Network
 
 ## Battery life
 
-**These are estimates. Nothing has been measured.** With the home receiver it should use about 3 mAh a day in steady weather, and somewhat more when the weather changes often. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. In bright shade it gives only a few hundredths of that, which may or may not be enough, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the air in between.
+**These are estimates. Nothing has been measured, and they hold only with [pin D0 cut](#cut-pin-d0-before-you-join-the-boards).** With the pin left whole the sensor would use about 11 mAh a day, and the battery would last about six weeks without sun. With the home receiver it should use about 3 mAh a day in steady weather, and somewhat more when the weather changes often. A 500 mAh cell would then last **roughly four months without any sun**. In direct sun the panel should refill a day's use in well under an hour. In bright shade it gives only a few hundredths of that, which may or may not be enough, so look at `battery_mv` in the first weeks. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour and does not look at the air in between.
 
 To charge by USB, take the hood off in a dry place. The heat switch stops charging by the sun above 40 °C, but not charging by USB.
 
