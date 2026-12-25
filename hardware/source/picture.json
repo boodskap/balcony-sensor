@@ -1,15 +1,15 @@
 {
  "model": "model.json",
  "out": "../../docs/images",
- "looks": {"bracket": "blue", "clamp": "blue", "tray": "teal", "battery": "lipo", "radio": "xiao_radio", "panel": "solar_panel", "sensor": "board", "heat_switch": "cream", "screws": "steel", "bolts_*": "steel"},
+ "looks": {"bracket": "blue", "clamp": "blue", "sleeves": "white", "tray": "teal", "battery": "lipo", "radio": "xiao_radio", "panel": "solar_panel", "sensor": "board", "heat_switch": "cream", "screws": "steel", "bolts_*": "steel"},
  "cutaway": {
-  "cut": ["bracket", "clamp", "strip_*", "base", "tray", "hood", "shade", "wire_sleeve", "spacers", "panel", "cap", "ring_*", "bottom", "screws", "bolts_*", "rail", "cord"],
+  "cut": ["bracket", "clamp", "strip_*", "base", "tray", "hood", "shade", "wire_sleeve", "spacers", "panel", "cap", "ring_*", "bottom", "screws", "bolts_*", "sleeves", "rail", "cord"],
   "plane": {"axis": "x", "at": 0, "remove": "-"},
   "view": [-1, -0.22, 0.16],
   "scene": [
-   {"name": "rail", "box": [150, 12, 38], "at": [30, 68, 2], "look": "dark", "round": 2},
-   {"name": "strip_a", "box": [60, 2, 38], "at": [0, 61, 2], "look": "rubber"},
-   {"name": "strip_b", "box": [60, 2, 38], "at": [0, 75, 2], "look": "rubber"},
+   {"name": "rail", "box": [150, 16, 38], "at": [30, 78, 2], "look": "dark", "round": 2},
+   {"name": "strip_a", "box": [60, 2, 20], "at": [0, 69, 2], "look": "rubber"},
+   {"name": "strip_b", "box": [60, 2, 20], "at": [0, 87, 2], "look": "rubber"},
    {"name": "cord", "cylinder": [1, 74], "axis": "x", "at": [0, 0, -61.6], "look": "orange"}
   ],
   "labels": {
@@ -19,14 +19,14 @@
    "battery": ["LiPo battery", "under the tray"],
    "bracket": ["Bracket", "holds case and shield"],
    "rail": ["Balcony rail", "up to 40 mm high"],
-   "clamp": ["Rail clamp", "four bolts, for a rail only"],
+   "clamp": ["Rail clamp", "with sleeves as a stop"],
    "sensor": ["Sensor board", "temperature and humidity"],
    "ring_b": ["Shield rings", "shade it, let air through"],
    "cord": ["Safety cord", "loops round the sensor"]
   }
  },
  "exploded": {
-  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", "radio", "tray", ["battery", "heat_switch"], "base", ["bracket", "clamp", "bolts_high", "bolts_low"], "cap", "sensor", "ring_a", "ring_b", "ring_c", "bottom", "screws"],
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", "radio", "tray", ["battery", "heat_switch"], "base", ["bracket", "sleeves", "clamp", "bolts_high", "bolts_low"], "cap", "sensor", "ring_a", "ring_b", "ring_c", "bottom", "screws"],
   "labels": {
    "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
    "shade": ["Sunshade", "printed, with eyes for the cord"],
@@ -39,6 +39,7 @@
    "base": ["Base", "printed"],
    "bracket": ["Bracket", "printed"],
    "clamp": ["Rail clamp", "printed, for a rail only"],
+   "sleeves": ["Four sleeves", "printed, stop the bolts"],
    "cap": ["Shield cap", "printed, holds the sensor"],
    "sensor": ["Sensor board", "GY-SHT31-D"],
    "ring_b": ["Three shield rings", "printed"],

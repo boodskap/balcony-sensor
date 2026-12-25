@@ -12,7 +12,7 @@ A small solar sensor that you can print and build yourself. It tells you the tem
 - **Temperature and humidity outdoors**, every 15 minutes, and within about five minutes when the temperature has changed by 1.5 °C or the humidity by 10 points.
 - **A vented shield around the sensor.** It is made to keep sun and rain off while the air passes through.
 - **Runs on sunlight.** A small panel on top charges a 500 mAh battery inside.
-- **Goes on a wall, a rail or a post.** One bracket takes wall screws, a clamp for a level rail, or two straps for an upright post. One safety cord runs through every outer part.
+- **Goes on a wall, a rail or a post.** One bracket takes wall screws, or a clamp for a rail or a thin upright post. One safety cord runs through every outer part.
 - **Two ways to send.** The [LoRa Receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can switch later without opening the case.
 - **Easy to build.** One sensor board with four wires, and no part that needs supports to print.
 
@@ -46,7 +46,7 @@ A thermometer in the sun measures how hot the sun makes it, not how warm the air
 
 ## Parts and cost
 
-The electronics cost about **₹2,370**, plus about ₹740 for printing and assembly, so about **₹3,110** in all. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
+The electronics cost about **₹2,370**, plus about ₹850 for printing and assembly, so about **₹3,220** in all. Prices are before delivery, seen in December 2026, so check them before you order. Those marked "est." are our estimates. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -59,16 +59,16 @@ The electronics cost about **₹2,370**, plus about ₹740 for printing and asse
 | KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
-| **Printing and assembly** | | **740 (est.)** |
-| ASA filament, white, about 270 g (about 200 g without the rail clamp) | | 290 |
+| **Printing and assembly** | | **850 (est.)** |
+| ASA filament, white, about 340 g (about 260 g without the rail clamp) | | 370 |
 | Stainless screws: M3 × 50 mm pan head with locking (nyloc) nuts (4), M2.5 × 14 mm pan head (3), M2.5 × 10 mm pan head (8), M2.5 × 12 mm countersunk with nuts (4) | | 150 |
-| For a rail: M4 × 50 mm pan head bolts with washers and locking nuts (4), and a strip of 2 mm rubber | | 60 |
+| For a rail or post: M4 × 70 mm stainless pan head bolts with locking nuts (4) and 9 mm washers (8), and **soft foam rubber** (EPDM or neoprene), 3 mm thick, two strips of 60 × 20 mm | | 90 |
 | Safety cord: 2 m of 2 mm braided polyester for outdoor use | | 40 |
 | Four push-on jumper wires (female, 2.54 mm) and a 4-pin header, neutral-cure silicone, clear varnish, foam tape, thin cable ties, heat-shrink | | 200 |
 
 Boards with an SHT30, SHT35, SHT40, SHT41 or SHT45 work too, and the program finds out by itself which one it has. The board needs its own pull-up resistors on SDA and SCL, which boards of this kind normally have. It has to be at most 13 mm wide, or make `holder_w` in [`shield_cap.part.txt`](hardware/source/shield_cap.part.txt) wider. A DHT11, DHT22 or AHT20 does not work with this program.
 
-For a wall you need instead four stainless 4 × 50 mm **pan head** screws, with heads up to 8 mm wide, and 40 mm wall plugs, plus a screw eye with a plug of its own for the cord. Do not use countersunk screws: their heads work like wedges and can split the print. For an upright post you need two steel straps up to 9 mm wide.
+For a wall you need instead four stainless 4 × 60 mm **pan head** screws, with heads up to 8 mm wide, and 40 mm wall plugs, plus a screw eye with a plug of its own for the cord. Do not use countersunk screws: their heads work like wedges and can split the print.
 
 ## Printing
 
@@ -76,8 +76,9 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 
 | File | Copies | Walls, infill | |
 |---|---|---|---|
-| `wall_and_railing_bracket` | 1 | 5, 60% | Prints lying on its side, which makes the arm strong. Do not turn it |
-| `rail_clamp` | 1 | 5, solid | Only for a level rail |
+| `wall_and_railing_bracket` | 1 | 5, solid | Prints lying on its side, which makes the arm strong. Do not turn it |
+| `rail_clamp` | 1 | 5, solid | Only for a rail or post. Prints standing on its side, which makes it strong. Do not lay it flat |
+| `rail_sleeve_print_4` | 4 | solid | Only for a rail or post. 20 mm long, for a rail 16 mm thick. For another one, change the height in the slicer to the rail's thickness plus 4 mm |
 | `shield_ring_print_3` | 3 | 3, solid | |
 | `shield_cap_with_sensor_holder` | 1 | 3, solid | |
 | `shield_bottom` | 1 | 3, solid | |
@@ -86,6 +87,8 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 | `tray` | 1 | 3, 40% | |
 | `spacer_print_4` | 4 | solid | |
 | `wire_sleeve` | 1 | solid | |
+
+**Printed one before?** Do not use a `rail_clamp` that is 14 mm thick, or a bracket whose wall plate is 10 mm thick. Our first version had them, and by calculation they are too weak for years in the heat. The present ones are 16 mm and 18 mm thick.
 
 Use a 0.4 mm nozzle, 0.2 mm layers and ASA, which stands the sun. **Print the shield and the case in white.** A dark shield spoils the reading, and a dark case heats the battery.
 
@@ -150,9 +153,9 @@ Do all the soldering before the battery comes near. A hot iron or a slipped wire
 ![Side view of the bracket on a rail, with the clamp behind it](docs/images/clamp.png)
 
 8. Fix the bracket first, because the case and the shield will cover its screws.
-   - **Level rail**, up to 40 mm high: put a rubber strip on both sides of the rail and the clamp behind it. The four M4 bolts go through the wall holes, two above and two below the rail, with washers and locking nuts at the back. Tighten them crosswise until the rubber is just squeezed. The bolts must be at least 35 mm longer than the rail is thick, so 50 mm ones do for up to 15 mm.
-   - **Wall**: use the four 50 mm pan head screws, in brick or concrete. Plaster alone does not count.
-   - **Upright post**: lead one strap through the upper pair of slots and one through the lower pair, and tighten both. Do not hang it from a level rail by straps: the arm is in their way, and it can slip.
+   - **Level rail**, up to 40 mm high and 24 mm thick: put a strip of foam rubber along the middle of the rail on both sides, and the clamp behind it. The four M4 bolts go through the wall holes and the four sleeves, two above and two below the rail, with a washer under each head and each nut. Tighten them crosswise **until both plates touch all four sleeves, and no further**. The sleeves stop the bolts from squeezing the prints for years. If the sensor can still turn on the rail, use thicker foam, not more force. The bolts must be at least 42 mm longer than the sleeves, so 70 mm ones do for this whole range.
+   - **Wall**: use the four 60 mm pan head screws, in brick or concrete. Plaster alone does not count.
+   - **Upright post**, up to 25 mm wide: use the clamp in the same way, with the post between the left and the right bolts and the foam strips standing upright. The bracket no longer takes straps, because they pressed too hard on its edges. A wider post needs a clamp of its own.
 
 **Putting it together**
 
@@ -254,8 +257,19 @@ In the program, [`sht_sensor.h`](firmware/balcony_sensor/sht_sensor.h) reads the
 
 ## Limits and cautions
 
-- **It must not fall.** Even 300 g from the third floor can injure someone badly. Hang it on the inner side of the railing, never above a street or a path. Fit the safety cord, and check the bolts, the straps and the cord after storms and twice a year. Change the cord every year, because sunlight weakens it. The cord is meant to catch every outer part, but nobody has tried it with a real fall. Loose screws and the solar panel, which is only bonded in, can still drop.
-- **Strength is only a calculation.** A computer check of the bracket, with someone leaning on the case with 6 kg and the side wind of a 180 km/h storm together, and an allowance for hot plastic, gave an estimated 3.7 times the strength it needs on four wall screws. The rail clamp, tightened with 40 kg for months in the heat, gave 2.5 times. The parts that the cord holds gave 5.6 times for the shield's bottom, with a pull of 8 kg, and 2.3 times for the sunshade's eyes, with 4 kg. The cord, its knots, straps, screws, the wall, the grip on the rail, shaking and poor prints were not checked.
+- **It must not fall.** Even 300 g from the third floor can injure someone badly. Hang it on the inner side of the railing, never above a street or a path. Fit the safety cord, and check the bolts and the cord after storms and twice a year. Change the cord every year, because sunlight weakens it. The cord is meant to catch every outer part, but nobody has tried it with a real fall. Loose screws and the solar panel, which is only bonded in, can still drop.
+- **Strength is only a calculation.** Every figure is an estimate for solid ASA at 60 °C, as times the strength it needs. We aimed for at least 3 in a storm and at least 2 elsewhere.
+
+  | Load | Part | Estimate |
+  |---|---|---|
+  | Someone leaning with 6 kg, and the side wind of a 180 km/h storm | Bracket, on four screws | 4.1 |
+  | Own weight for 10 years | Bracket | 4.1 |
+  | Clamped on a level rail with 12 kg for 10 years | Bracket / clamp | 2.2 / 2.8 |
+  | Clamped on an upright post with 12 kg for 10 years | Bracket / clamp | 2.4 / 2.2 |
+  | Cord pulling with 8 kg | Shield's bottom | 5.4 |
+  | Cord pulling with 4 kg | Sunshade's eyes | 2.2 |
+
+  The 12 kg are our estimate for soft foam rubber squeezed from 3 to 2 mm. Hard rubber presses far more, so do not use it. The cord, its knots, screws, sleeves, the wall, the grip on the rail, shaking, sunlight on the plastic and poor prints were not checked.
 - **Too warm in still, hot sun.** See [How it works](#how-it-works).
 - **Humidity near 100%.** In fog and long rain, dew forms on the sensor and it can read 100% for hours after. After weeks of damp it may read a little too high until it has dried.
 - **Rain with strong wind** can blow in through the gaps. The varnish is there for that.
@@ -275,7 +289,7 @@ This design is free to take and improve. What we would do next:
 
 - The error in the sun, beside a reference with a fan, at different wind speeds and for a whole summer.
 - Rain driven by wind, and a monsoon outdoors, with the board looked at afterwards.
-- The bracket, its clamp and its straps with real loads, heat and shaking.
+- The bracket and its clamp with real loads, heat and shaking.
 - Radio range, battery life in bright shade, and the fit of the printed parts.
 
 **Improve**

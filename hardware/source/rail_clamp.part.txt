@@ -6,12 +6,14 @@ part "Rail clamp" {
   made by print(walls: 5, infill: 100)
   or made by print(walls: 5, infill: 100), material "PETG"
 
-  param thick = 14 mm in 12..18 mm "Clamp thickness"
+  // why: 14 mm, printed flat, gave way in the long test at 60 °C
+  param thick = 16 mm in 14..24 mm "Clamp thickness"
   // Goes behind a rail. Four M4 bolts pull it to the bracket, above and below the rail
   sketch plate_plan on xz { outline = rect(bracket.wide, bracket.up + bracket.down, center: [0, (bracket.up - bracket.down) / 2], corner: 4 mm) }
   plate = extrude(plate_plan, thick, down: true)
   high_holes = hole(plate.front, at: [[-17 mm, 27 mm], [17 mm, 27 mm]], d: 4.8 mm)
   low_holes = hole(plate.front, at: [[-18 mm, -22 mm], [18 mm, -22 mm]], d: 4.8 mm)
   frame grip = place(origin: [0, 0, 0], z: [0, 1, 0])
-  frame print_bed = place(plate.front, at: [0, 0])
+  // Printed on its side, so that the layers run from bolt to bolt
+  frame print_bed = place(plate.left, at: [0, 0])
 }

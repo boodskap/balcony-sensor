@@ -1,10 +1,10 @@
 partdown 3
 part "Clamp bolt" {
   bought
-  designation "Stainless pan head bolt M4 x 50 mm, with washer and locking nut"
+  designation "Stainless pan head bolt M4 x 70 mm, with washer and locking nut"
   material "304 stainless"
   color "#b9bec4"
-  param length = 50 mm in 40..80 mm "Length"
+  param length = 70 mm in 55..100 mm "Length"
   sketch head_plan on xy { head = circle(d: 8 mm) }
   head = extrude(head_plan, 3 mm)
   sketch shank_plan on xy { shank = circle(d: 4 mm) }
