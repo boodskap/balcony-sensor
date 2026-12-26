@@ -4,6 +4,10 @@ A small solar sensor that you can print and build yourself. It tells you the tem
 
 ![The balcony sensor: a small case with a solar panel, and a stack of white rings hanging below it, on one bracket](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or tried in sun and rain yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -125,9 +129,7 @@ The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small but
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#balcony-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified. D0 is not joined to the LoRa board here, so **with this board you do not cut the D0 pin**.
 
